@@ -7,7 +7,7 @@ from flask import Flask, request, render_template as to, jsonify
 # user-defined modules
 from sql_database import config
 
-# instanciationg objects
+# instanciationg objects``
 app = Flask(__name__)
 app.config.from_object(config.Config)
 
