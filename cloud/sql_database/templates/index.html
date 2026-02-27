@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block main_content %}
+<div style="height: 100px"></div>
+{% if data %}
+
+<div class="content-box hang flex">
+    <h5 class="centered lime div-spacing">results [{{ results }}]</h5>
+    <h5 class="centered orange div-spacing">query [{{ query }}]</h5>
+    <h5 class="right centered div-spacing" onmouseleave="hide();" onmousemove="display();" >API & docs<div id="pop" class="pop hidden">
+        <ol class="not-list">
+            <li><button onclick="window.location.href = '/docs'">Documentation</button></li>
+            <li><button onclick="window.location.href = '/1'">get by_id</button></li>
+            <li><button onclick="window.location.href = '/facebook'">get by_name</button></li>
+        </ol>
+    </div>
+</h5>
+</div>
+{% for image in data %}
+
+<div class="div-spacing">
+<h1 class="colored">{{ image.name }}</h1>
+<p class="centered">{{ image.description }}</p>
+<img src="{{ image.data }}" width="25%"/>
+</div>
+{% endfor %}
+{% elif doc %}
+<h2 class="east div-spacing"> User Api guide<hr></h2>
+<div class="div-spacing backed" style="width: 70%">
+<u class="mail"><p onclick="window.location.href = 'mailto:{{doc.__author__}}'" class="monospace colored btn-spacing">{{ doc.__author__ }}<p></u>
+    {% for line in doc.__doc__.split('    ') %}
+    <p class="monospace btn-spacing cont">{{line}}<p><br>
+    {% endfor %}
+<p class="btn-spacing">{{ doc.__methods__ }}<p>
+<a href="/" class="btn-spacing return">  Go home<a>
+
+
+</div>
+{% else %}
+No image posted yet!
+{% endif %}
+
+{% endblock %}

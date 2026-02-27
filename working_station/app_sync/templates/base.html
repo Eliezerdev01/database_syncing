@@ -1,0 +1,16 @@
+<DOCTYPE HTML>
+  <html>
+    <head>
+      <title> {% if title %} {{ title }} {% else %} offline_app {% endif %} </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0, maximum-scale=1"/>
+      <link rel="stylesheet" href="/static/styles/general_style.css"/>
+      {% block styling %}{% endblock styling %}
+    </head>
+    <body>
+        {% block body %}
+            Hello there 
+        {% endblock body %}
+        {% block scripts %}{% endblock scripts %}
+        <script src="static/scripts/index.js"></script>
+    </body>
+</html>

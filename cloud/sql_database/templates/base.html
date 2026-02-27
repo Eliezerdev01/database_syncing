@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> eliezersoftdevs </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0, maximum-scale=1"/>
+    <link rel="stylesheet" href="/static/style.css"/>
+    {% block styles %}
+    {% endblock %}
+</head>
+<body>
+<main class="div-spacing top-main-margin" id="backed">
+<div class="right-pane div-spacing flex" id="rightpane">
+        <div class="content-box flex" id="contentbox">
+            {% block main_content %}
+            {% endblock %}
+        </div>
+    </div>
+    {% block quick_index %}
+    {% endblock %}
+</main>
+<footer class="page-footer" id="footer">
+    <div class="footer-content" id="footercontent">
+        {% block footer %}
+        <p onclick="" class="footer-text" id="footertext">&copy; eliezerkenya 2026 . All rights Reserved</p>
+        {% endblock %}
+    </div>
+</footer>
+<script src="/static/index.js"></script>
+</body>
+</html>

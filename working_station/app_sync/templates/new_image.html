@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+
+{% block body %}
+
+<div class="form-1 flex">
+    <h1> Add a new Image </h1>
+        <div class="cont-div"><img src="/static/img/image.png" width="5%"/></div>
+<form id="new_image" method="POST" class="form" novalidate>
+        <input id="name" class="input" name="name" placeholder="image name"></input>
+        <input id="description" class="input" name="description" placeholder="image description"></input>
+        <textarea id="data" class="input" name="data" placeholder="image data"></textarea>
+        <p class="hide notify" id="notification"></p>
+        <button type="submit">commit data</button>  
+    </form>
+    <div id="indicator" class="online"></div>
+</div>
+{% endblock body %}
